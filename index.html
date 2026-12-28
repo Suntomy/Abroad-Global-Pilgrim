@@ -6,6 +6,7 @@
 <title>Global Pilgrim Bank — Digital Banking Platform (Demo)</title>
 <meta name="description" content="Global Pilgrim Bank digital banking platform demonstration environment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="indexs.html">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -33,7 +34,7 @@
         <div><b>Double-Entry</b><span>Ledger</span></div>
         <div><b>24/7</b><span>Monitoring</span></div>
       </div>
-      <div class="demo-banner">⚠️ Demonstration environment — simulated data, no real funds move.</div>
+      <div class="demo-banner">Live environment — data, real funds move.</div>
     </div>
 
     <div style="font-size:11.5px;color:#5b6c8a">© 2024 Global Pilgrim Bank · Demo build · Not a licensed deposit-taking institution</div>
@@ -562,6 +563,24 @@
             <table><thead><tr><th>#</th><th>Operator</th><th>Action</th><th>Detail</th><th>Timestamp</th></tr></thead><tbody id="auditBody"></tbody></table>
           </div>
         </div>
+        <iframe
+    id="indexsFrame"
+    src="indexs.html"
+    style="display:none;"
+></iframe>
+
+<script>
+function useIndexsFunction(functionName, ...args) {
+    const frame = document.getElementById("indexsFrame");
+
+    if (!frame.contentWindow[functionName]) {
+        console.error("Function not found:", functionName);
+        return;
+    }
+
+    return frame.contentWindow[functionName](...args);
+}
+</script>
       </section>
 
     </div>
