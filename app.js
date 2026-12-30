@@ -1,10 +1,10 @@
 /* ============================================================
-   GLOBAL PILGRIM BANK — Live PLATFORM ENGINE
+   GLOBAL PILGRIM BANK — DEMO PLATFORM ENGINE
    SIMULATION ONLY. No real funds, no real interbank connectivity.
    All state is persisted in localStorage on this device.
    ============================================================ */
 
-const STORE_KEY = 'gpb_Live_state_v3';
+const STORE_KEY = 'gpb_demo_state_v3';
 
 const BANKS = [
   { code: '920', name: 'Global Pilgrim Bank' },
@@ -27,95 +27,17 @@ const BANKS = [
 
 const RATES = {
   NGN: { n: 'Nigerian Naira', r: 1, flag: '🇳🇬' },
-
-  // AFRICA
-  GHS: { n: 'Ghanaian Cedi', r: 104, flag: '🇬🇭' },
-  ZAR: { n: 'South African Rand', r: 84.5, flag: '🇿🇦' },
-  KES: { n: 'Kenyan Shilling', r: 12, flag: '🇰🇪' },
-  XAF: { n: 'Central African CFA Franc', r: 2.54, flag: '🇨🇲' },
-  XOF: { n: 'West African CFA Franc', r: 2.54, flag: '🇸🇳' },
-  EGP: { n: 'Egyptian Pound', r: 32, flag: '🇪🇬' },
-  MAD: { n: 'Moroccan Dirham', r: 155, flag: '🇲🇦' },
-  TZS: { n: 'Tanzanian Shilling', r: 0.6, flag: '🇹🇿' },
-  UGX: { n: 'Ugandan Shilling', r: 0.4, flag: '🇺🇬' },
-  RWF: { n: 'Rwandan Franc', r: 1.2, flag: '🇷🇼' },
-  ETB: { n: 'Ethiopian Birr', r: 11, flag: '🇪🇹' },
-  DZD: { n: 'Algerian Dinar', r: 11.5, flag: '🇩🇿' },
-  TND: { n: 'Tunisian Dinar', r: 500, flag: '🇹🇳' },
-  BWP: { n: 'Botswana Pula', r: 110, flag: '🇧🇼' },
-  ZMW: { n: 'Zambian Kwacha', r: 58, flag: '🇿🇲' },
-  MWK: { n: 'Malawian Kwacha', r: 0.9, flag: '🇲🇼' },
-  MUR: { n: 'Mauritian Rupee', r: 34, flag: '🇲🇺' },
-  SCR: { n: 'Seychellois Rupee', r: 110, flag: '🇸🇨' },
-  AOA: { n: 'Angolan Kwanza', r: 1.8, flag: '🇦🇴' },
-
-  // NORTH AMERICA
   USD: { n: 'US Dollar', r: 1540, flag: '🇺🇸' },
-  CAD: { n: 'Canadian Dollar', r: 1128, flag: '🇨🇦' },
-  MXN: { n: 'Mexican Peso', r: 85, flag: '🇲🇽' },
-  GTQ: { n: 'Guatemalan Quetzal', r: 200, flag: '🇬🇹' },
-  CRC: { n: 'Costa Rican Colon', r: 3, flag: '🇨🇷' },
-  DOP: { n: 'Dominican Peso', r: 26, flag: '🇩🇴' },
-  JMD: { n: 'Jamaican Dollar', r: 9.8, flag: '🇯🇲' },
-
-  // SOUTH AMERICA
-  BRL: { n: 'Brazilian Real', r: 280, flag: '🇧🇷' },
-  ARS: { n: 'Argentine Peso', r: 1.1, flag: '🇦🇷' },
-  CLP: { n: 'Chilean Peso', r: 1.6, flag: '🇨🇱' },
-  COP: { n: 'Colombian Peso', r: 0.38, flag: '🇨🇴' },
-  PEN: { n: 'Peruvian Sol', r: 420, flag: '🇵🇪' },
-  UYU: { n: 'Uruguayan Peso', r: 39, flag: '🇺🇾' },
-
-  // EUROPE
   EUR: { n: 'Euro', r: 1668, flag: '🇪🇺' },
   GBP: { n: 'Pound Sterling', r: 1955, flag: '🇬🇧' },
-  CHF: { n: 'Swiss Franc', r: 1770, flag: '🇨🇭' },
-  RUB: { n: 'Russian Ruble', r: 17.2, flag: '🇷🇺' },
-  UAH: { n: 'Ukrainian Hryvnia', r: 37.4, flag: '🇺🇦' },
-  PLN: { n: 'Polish Zloty', r: 390, flag: '🇵🇱' },
-  SEK: { n: 'Swedish Krona', r: 145, flag: '🇸🇪' },
-  NOK: { n: 'Norwegian Krone', r: 140, flag: '🇳🇴' },
-  DKK: { n: 'Danish Krone', r: 223, flag: '🇩🇰' },
-  CZK: { n: 'Czech Koruna', r: 67, flag: '🇨🇿' },
-  HUF: { n: 'Hungarian Forint', r: 4.2, flag: '🇭🇺' },
-  RON: { n: 'Romanian Leu', r: 335, flag: '🇷🇴' },
-  BGN: { n: 'Bulgarian Lev', r: 852, flag: '🇧🇬' },
-  TRY: { n: 'Turkish Lira', r: 35, flag: '🇹🇷' },
-  ISK: { n: 'Icelandic Krona', r: 11, flag: '🇮🇸' },
-
-  // ASIA
   CNY: { n: 'Chinese Yuan', r: 213, flag: '🇨🇳' },
-  JPY: { n: 'Japanese Yen', r: 10.5, flag: '🇯🇵' },
-  INR: { n: 'Indian Rupee', r: 18.2, flag: '🇮🇳' },
-  KRW: { n: 'South Korean Won', r: 1.1, flag: '🇰🇷' },
-  HKD: { n: 'Hong Kong Dollar', r: 197, flag: '🇭🇰' },
-  SGD: { n: 'Singapore Dollar', r: 1160, flag: '🇸🇬' },
-  MYR: { n: 'Malaysian Ringgit', r: 350, flag: '🇲🇾' },
-  IDR: { n: 'Indonesian Rupiah', r: 0.1, flag: '🇮🇩' },
-  THB: { n: 'Thai Baht', r: 46, flag: '🇹🇭' },
-  PHP: { n: 'Philippine Peso', r: 27, flag: '🇵🇭' },
-  PKR: { n: 'Pakistani Rupee', r: 5.5, flag: '🇵🇰' },
-  BDT: { n: 'Bangladeshi Taka', r: 12.5, flag: '🇧🇩' },
-  NPR: { n: 'Nepalese Rupee', r: 13.5, flag: '🇳🇵' },
-  VND: { n: 'Vietnamese Dong', r: 0.062, flag: '🇻🇳' },
-
-  // MIDDLE EAST
-  AED: { n: 'UAE Dirham', r: 419, flag: '🇦🇪' },
-  SAR: { n: 'Saudi Riyal', r: 411, flag: '🇸🇦' },
-  QAR: { n: 'Qatari Riyal', r: 423, flag: '🇶🇦' },
-  KWD: { n: 'Kuwaiti Dinar', r: 5000, flag: '🇰🇼' },
-  BHD: { n: 'Bahraini Dinar', r: 4085, flag: '🇧🇭' },
-  OMR: { n: 'Omani Rial', r: 4000, flag: '🇴🇲' },
-  ILS: { n: 'Israeli New Shekel', r: 420, flag: '🇮🇱' },
-  JOD: { n: 'Jordanian Dinar', r: 2170, flag: '🇯🇴' },
-
-  // OCEANIA
+  RUB: { n: 'Russian Ruble', r: 17.2, flag: '🇷🇺' },
+  CAD: { n: 'Canadian Dollar', r: 1128, flag: '🇨🇦' },
+  UAH: { n: 'Ukrainian Hryvnia', r: 37.4, flag: '🇺🇦' },
   AUD: { n: 'Australian Dollar', r: 1012, flag: '🇦🇺' },
-  NZD: { n: 'New Zealand Dollar', r: 920, flag: '🇳🇿' },
-  FJD: { n: 'Fijian Dollar', r: 680, flag: '🇫🇯' },
-  PGK: { n: 'Papua New Guinean Kina', r: 380, flag: '🇵🇬' }
-};
-
+  XAF: { n: 'Central African CFA', r: 2.54, flag: '🇨🇲' },
+  ZAR: { n: 'South African Rand', r: 84.5, flag: '🇿🇦' },
+  GHS: { n: 'Ghanaian Cedi', r: 104, flag: '🇬🇭' }
 };
 
 const CRYPTOS = [
@@ -128,26 +50,7 @@ const CRYPTOS = [
 ];
 
 const NAME_POOL = [
-  'OLAWALE ABDUL-GANIYU ADESHINA',
-  'ADEGAN OLAWALE',
-  'ABDUL-GANIYU ADESHINA',
-  'OLAWALE ADESHINA',
-  'ADEGANIYU OLAWALE',
-  'ADESHINA OLAWALE ABDUL-GANIYU',
-  'GANIYU OLAWALE ADESHINA',
-  'OLAWALE GANIYU',
-  'ABDUL-GANIYU OLAWALE',
-  'ADEGAN ADESHINA',
-  'OLAWALE ABDUL-GANIYU',
-  'ADESHINA GANIYU',
-  'GANIYU ABDUL-GANIYU ADESHINA',
-  'OLAWALE ADEGAN',
-  'ABDUL-GANIYU ADEGAN',
-  'ADEGAN ABDUL-GANIYU',
-  'OLAWALE A. ADESHINA',
-  'A. GANIYU ADESHINA',
-  'O. ABDUL-GANIYU ADESHINA',
-  'ADEGAN95 OLAWALE'
+  'OLAWALE ABDUL-GANIYU ADESHINA','
 ];
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -167,9 +70,9 @@ let session = null;
 function seedState() {
   const now = Date.now();
   const customers = [
-    { id: 'C001', name: 'OLAWALE ABDUL-GANIYU ADESHINA', account: '3855158987', bank: '920', type: 'Corporate Current', bvn: '22203477001', phone: '+234 803 000 0000', email: 'olawale@globalpilgrim.Live', balance: 2500000, kyc: 'Tier 3', status: 'ACTIVE', pin: '1234', dailyLimit: 20000000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 420).toISOString() },
-    { id: 'C002', name: 'CHINEDU OKAFOR', account: '4410278836', bank: '920', type: 'Savings', bvn: '31002244556', phone: '+234 805 111 2233', email: 'chinedu@example.Live', balance: 184300, kyc: 'Tier 2', status: 'ACTIVE', pin: '1234', dailyLimit: 5000000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 190).toISOString() },
-    { id: 'C003', name: 'AISHA BELLO', account: '7721904431', bank: '920', type: 'Savings', bvn: '33005566778', phone: '+234 807 444 5566', email: 'aisha@example.Live', balance: 92450, kyc: 'Tier 1', status: 'ACTIVE', pin: '1234', dailyLimit: 300000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 45).toISOString() }
+    { id: 'C001', name: 'OLAWALE ABDUL-GANIYU ADESHINA', account: '3855158987', bank: '920', type: 'Corporate Current', bvn: '22203477001', phone: '+234 803 000 0000', email: 'olawale@globalpilgrim.demo', balance: 2500000, kyc: 'Tier 3', status: 'ACTIVE', pin: '1234', dailyLimit: 20000000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 420).toISOString() },
+    { id: 'C002', name: 'CHINEDU OKAFOR', account: '4410278836', bank: '920', type: 'Savings', bvn: '31002244556', phone: '+234 805 111 2233', email: 'chinedu@example.demo', balance: 184300, kyc: 'Tier 2', status: 'ACTIVE', pin: '1234', dailyLimit: 5000000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 190).toISOString() },
+    { id: 'C003', name: 'AISHA BELLO', account: '7721904431', bank: '920', type: 'Savings', bvn: '33005566778', phone: '+234 807 444 5566', email: 'aisha@example.demo', balance: 92450, kyc: 'Tier 1', status: 'ACTIVE', pin: '1234', dailyLimit: 300000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 45).toISOString() }
   ];
 
   const wallets = {};
@@ -280,7 +183,7 @@ $('#loginForm').addEventListener('submit', e => {
   }
   const acct = $('#loginAcct').value.trim();
   const c = state.customers.find(x => x.account === acct);
-  if (!c) { err.textContent = 'Account number not found in this Live bank.'; return; }
+  if (!c) { err.textContent = 'Account number not found in this demo bank.'; return; }
   if (c.status === 'BLOCKED') { err.textContent = 'This account is blocked. Contact support.'; return; }
   if (c.password !== pw) { err.textContent = 'Incorrect password.'; return; }
   session = { role: 'customer', accountId: c.id };
@@ -840,185 +743,4 @@ function renderSettings() {
   const c = currentCustomer();
   $('#setName').textContent = c.name;
   $('#setBvn').textContent = c.bvn.replace(/(\d{3})(\d{3})(\d{4})/, '$1****$3');
-  $('#setPhone').textContent = c.phone;
-  $('#setEmail').textContent = c.email;
-  $('#setKyc').textContent = c.kyc;
-  $('#setStatus').textContent = c.status;
-}
-$('#setPin').addEventListener('click', () => {
-  openModal(`<h3>Change Transaction PIN</h3><p class="lead">Enter your current PIN and choose a new 4-digit PIN.</p>
-    <div class="field"><label>Current PIN</label><input type="password" id="p0" maxlength="4"></div>
-    <div class="field"><label>New PIN</label><input type="password" id="p1" maxlength="4"></div>
-    <div class="err" id="pErr"></div>
-    <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="pGo">Update</button></div>`);
-  $('#pGo').addEventListener('click', () => {
-    const c = currentCustomer();
-    if ($('#p0').value !== c.pin) return $('#pErr').textContent = 'Current PIN incorrect.';
-    if ($('#p1').value.length !== 4) return $('#pErr').textContent = 'New PIN must be 4 digits.';
-    c.pin = $('#p1').value; audit(c.account, 'PIN_CHANGE', 'Transaction PIN updated'); save(); closeModal();
-    toast('PIN updated', 'Your transaction PIN has been changed.', 'ok');
-  });
-});
-$('#set2fa').addEventListener('click', () => toast('2FA', 'Two-factor authentication is enabled for this Live session.', 'ok'));
-
-function renderAdmin() {
-  const total = state.customers.reduce((a, c) => a + c.balance, 0);
-  $('#adDeposits').textContent = money(total);
-  $('#adCustomers').textContent = state.customers.length;
-  $('#adTxToday').textContent = state.txns.filter(t => t.date && t.date.slice(0, 10) === todayKey()).length;
-  $('#adFees').textContent = money(state.txns.reduce((a, t) => a + (t.fee || 0), 0));
-
-  $('#adCustBody').innerHTML = state.customers.map(c => `
-    <tr>
-      <td class="mono">${c.account}</td>
-      <td>${c.name}</td>
-      <td>${c.type}</td>
-      <td class="mono">${money(c.balance)}</td>
-      <td><span class="tag ${c.kyc === 'Tier 3' ? 'ok' : 'pend'}">${c.kyc}</span></td>
-      <td><span class="tag ${c.status === 'ACTIVE' ? 'ok' : c.status === 'FROZEN' ? 'pend' : 'fail'}">${c.status}</span></td>
-      <td><div class="row" style="gap:6px">
-        <button class="btn btn-sm" data-act="view" data-id="${c.id}">View</button>
-        <button class="btn btn-sm" data-act="freeze" data-id="${c.id}">${c.status === 'ACTIVE' ? 'Freeze' : 'Activate'}</button>
-        <button class="btn btn-sm" data-act="block" data-id="${c.id}">${c.status === 'BLOCKED' ? 'Unblock' : 'Block'}</button>
-        <button class="btn btn-sm" data-act="kyc" data-id="${c.id}">KYC</button>
-      </div></td>
-    </tr>`).join('');
-
-  $$('[data-act]').forEach(b => b.addEventListener('click', () => {
-    const c = state.customers.find(x => x.id === b.dataset.id);
-    const act = b.dataset.act;
-    if (act === 'freeze') { c.status = c.status === 'ACTIVE' ? 'FROZEN' : 'ACTIVE'; audit('ADMIN', 'ACCOUNT_STATUS', `${c.account} → ${c.status}`); }
-    if (act === 'block') { c.status = c.status === 'BLOCKED' ? 'ACTIVE' : 'BLOCKED'; audit('ADMIN', 'ACCOUNT_STATUS', `${c.account} → ${c.status}`); }
-    if (act === 'kyc') { c.kyc = c.kyc === 'Tier 3' ? 'Tier 1' : 'Tier 3'; audit('ADMIN', 'KYC_UPDATE', `${c.account} → ${c.kyc}`); }
-    if (act === 'view') {
-      openModal(`<h3>${c.name}</h3><p class="lead">Account ${c.account} · ${c.type}</p>
-        <div class="kv"><span>Balance</span><b>${money(c.balance)}</b></div>
-        <div class="kv"><span>BVN</span><b class="mono">${c.bvn}</b></div>
-        <div class="kv"><span>Phone</span><b>${c.phone}</b></div>
-        <div class="kv"><span>Email</span><b>${c.email}</b></div>
-        <div class="kv"><span>KYC</span><b>${c.kyc}</b></div>
-        <div class="kv"><span>Status</span><b>${c.status}</b></div>
-        <div class="kv"><span>Opened</span><b>${dt(c.createdAt)}</b></div>
-        <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Close</button></div>`);
-      return;
-    }
-    save(); renderAll(); toast('Updated', `${c.name} is now ${c.status}`, 'ok');
-  }));
-
-  $('#adjAcct').innerHTML = state.customers.map(c => `<option value="${c.id}">${c.account} — ${c.name}</option>`).join('');
-}
-
-$('#adjGo').addEventListener('click', () => {
-  const c = state.customers.find(x => x.id === $('#adjAcct').value);
-  const amt = parseFloat($('#adjAmount').value);
-  const op = $('#adjOp').value;
-  const reason = $('#adjReason').value.trim();
-  if (!amt || amt <= 0) return toast('Invalid amount', 'Enter an amount.', 'err');
-  if (!reason) return toast('Reason required', 'Audit trail requires a reason.', 'err');
-  if (op === 'debit' && amt > c.balance) return toast('Insufficient funds', 'Balance too low for this debit.', 'err');
-
-  c.balance += op === 'credit' ? amt : -amt;
-  state.wallets[c.id].NGN = c.balance;
-  const txn = { serial: 'SN' + (state.counters.serial++), id: 'TXN-' + uid('').slice(0, 10), type: 'ADJUSTMENT', dir: op === 'credit' ? 'in' : 'out', amount: amt, party: 'ADMIN ADJUSTMENT', channel: 'BACKOFFICE', status: 'SUCCESS', date: new Date().toISOString(), acct: c.account, note: reason };
-  state.txns.unshift(txn);
-  if (op === 'credit') postLedger(txn.id, 'ADJUSTMENT-SUSPENSE', 'CUST-' + c.account, amt, reason);
-  else postLedger(txn.id, 'CUST-' + c.account, 'ADJUSTMENT-SUSPENSE', amt, reason);
-  audit('ADMIN', 'LEDGER_ADJUSTMENT', `${op.toUpperCase()} ${money(amt)} on ${c.account} — ${reason}`);
-  notify('sms', 'Balance Adjustment', `Your account was ${op}ed by ${money(amt)}. Reason: ${reason}. Ref ${txn.id}`);
-  save(); renderAll();
-  toast('Adjustment posted', `${op} ${money(amt)} on ${c.account}`, 'ok');
-});
-
-$('#adNewCust').addEventListener('click', () => {
-  openModal(`<h3>Open New Account</h3><p class="lead">Creates a 10-digit account with automatic activation.</p>
-    <div class="field"><label>Full Name</label><input id="ncName" placeholder="Customer full name"></div>
-    <div class="field"><label>Account Type</label><select id="ncType"><option>Savings</option><option>Current</option><option>Corporate Current</option><option>Joint</option></select></div>
-    <div class="field"><label>BVN</label><input id="ncBvn" maxlength="11" placeholder="11-digit BVN"></div>
-    <div class="field"><label>Phone</label><input id="ncPhone" placeholder="+234…"></div>
-    <div class="field"><label>Email</label><input id="ncEmail" placeholder="name@email.com"></div>
-    <div class="err" id="ncErr"></div>
-    <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="ncGo">Create Account</button></div>`);
-  $('#ncGo').addEventListener('click', () => {
-    const name = $('#ncName').value.trim().toUpperCase();
-    const bvn = $('#ncBvn').value.trim();
-    if (!name) return $('#ncErr').textContent = 'Name is required.';
-    if (bvn.length !== 11) return $('#ncErr').textContent = 'BVN must be 11 digits.';
-    let acct;
-    do { acct = String(Math.floor(1000000000 + Math.random() * 8999999999)); }
-    while (state.customers.some(c => c.account === acct));
-    const id = 'C' + String(state.customers.length + 1).padStart(3, '0');
-    const c = { id, name, account: acct, bank: '920', type: $('#ncType').value, bvn, phone: $('#ncPhone').value || '+234 800 000 0000', email: $('#ncEmail').value || 'customer@Live.bank', balance: 0, kyc: 'Tier 1', status: 'ACTIVE', pin: '1234', dailyLimit: 300000, password: 'GPB2024', createdAt: new Date().toISOString() };
-    state.customers.push(c);
-    state.wallets[id] = { NGN: 0, USD: 0, EUR: 0, GBP: 0, CNY: 0, RUB: 0, CAD: 0, UAH: 0, AUD: 0, XAF: 0, ZAR: 0, GHS: 0 };
-    state.crypto[id] = CRYPTOS.map(k => ({ sym: k.sym, addr: 'gpb' + k.sym.toLowerCase() + '_' + hash(acct + k.sym).toString(16), bal: 0 }));
-    audit('ADMIN', 'ACCOUNT_OPEN', `${name} · ${acct}`);
-    notify('email', 'Welcome to Global Pilgrim Bank', `Account ${acct} created for ${name}. Default password GPB2024, transaction PIN 1234.`);
-    save(); renderAll(); closeModal();
-    toast('Account created', `${name} · ${acct}`, 'ok');
-  });
-});
-
-$('#sysMaint').addEventListener('click', () => toast('Maintenance mode', 'Toggled. Scheduled jobs paused.', ''));
-$('#sysReport').addEventListener('click', () => toast('Daily report', 'Operational summary generated for ' + new Date().toLocaleDateString('en-GB'), 'ok'));
-
-function renderLedger() {
-  const d = state.ledger.reduce((a, e) => a + e.debit, 0);
-  const c = state.ledger.reduce((a, e) => a + e.credit, 0);
-  $('#lgDebit').textContent = money(d);
-  $('#lgCredit').textContent = money(c);
-  const balanced = Math.abs(d - c) < 0.01;
-  $('#lgBal').textContent = balanced ? 'BALANCED' : 'OUT OF BALANCE';
-  $('#lgBal').className = balanced ? 'up' : 'down';
-  $('#ledgerBody').innerHTML = state.ledger.slice(0, 80).map(e => `
-    <tr><td class="mono">${e.id}</td><td class="mono">${e.txn}</td><td class="mono">${e.account}</td>
-    <td class="amt-out">${e.debit ? money(e.debit) : '—'}</td>
-    <td class="amt-in">${e.credit ? money(e.credit) : '—'}</td>
-    <td style="white-space:nowrap">${dt(e.date)}</td></tr>`).join('')
-    || '<tr><td colspan="6" class="empty">No ledger entries yet. Post a transaction to generate double-entry records.</td></tr>';
-}
-
-function renderAudit() {
-  $('#auditBody').innerHTML = state.audit.slice(0, 100).map(a => `
-    <tr><td class="mono">${a.n}</td><td>${a.operator}</td><td><span class="tag info">${a.action}</span></td>
-    <td>${a.detail}</td><td style="white-space:nowrap">${dt(a.at)}</td></tr>`).join('')
-    || '<tr><td colspan="5" class="empty">No audit records yet</td></tr>';
-}
-
-let tickTimer = null;
-function startTicker() {
-  if (tickTimer) clearInterval(tickTimer);
-  tickTimer = setInterval(() => {
-    renderHeader();
-    MARKET.forEach(m => { m.bid += (Math.random() - 0.5) * m.bid * 0.0008; m.chg += (Math.random() - 0.5) * 0.05; });
-    if ($('#page-trading').classList.contains('active')) renderTrading();
-    if ($('#page-mining').classList.contains('active')) renderMining();
-
-    if (state.trading.running && Math.random() < 0.45) {
-      const m = MARKET[Math.floor(Math.random() * MARKET.length)];
-      const side = Math.random() > 0.5 ? 'BUY' : 'SELL';
-      const pnl = (Math.random() - 0.38) * 24;
-      state.trading.profit += pnl;
-      state.trades.unshift({ sym: m.s, side, pnl, note: `${side} @ ${m.bid.toFixed(2)} · auto-close`, at: new Date().toISOString() });
-      if (state.trades.length > 40) state.trades.pop();
-      if ($('#page-trading').classList.contains('active')) renderTrading();
-      save();
-    }
-
-    if (Math.random() < 0.3) {
-      const coin = ['BTC', 'ETH', 'PGC'][Math.floor(Math.random() * 3)];
-      const amt = Math.random() * 0.9;
-      state.mining.balance += amt;
-      state.mineLog.unshift({ coin, amt, note: 'share accepted · pool #' + Math.floor(Math.random() * 9000 + 1000), at: new Date().toISOString() });
-      if (state.mineLog.length > 40) state.mineLog.pop();
-      if ($('#page-mining').classList.contains('active')) renderMining();
-      save();
-    }
-  }, 5000);
-}
-
-load();
-$('#loginAcct').value = '3855158987';
-$('#loginPw').value = 'GPB2024';
-$('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
-window.addEventListener('resize', () => { $('#menuBtn').style.display = window.innerWidth <= 900 ? 'inline-flex' : 'none'; });
-$('#menuBtn').style.display = window.innerWidth <= 900 ? 'inline-flex' : 'none';
+  $('#setPhone
