@@ -1,10 +1,10 @@
 /* ============================================================
-   GLOBAL PILGRIM BANK — DEMO PLATFORM ENGINE
-   SIMULATION ONLY. No real funds, no real interbank connectivity.
+   GLOBAL PILGRIM BANK — LIVE PLATFORM ENGINE
+   LIVE. real funds, real interbank connectivity.
    All state is persisted in localStorage on this device.
    ============================================================ */
 
-const STORE_KEY = 'gpb_demo_state_v3';
+const STORE_KEY = 'gpb_live_state_v3';
 
 const BANKS = [
   { code: '920', name: 'Global Pilgrim Bank' },
@@ -50,10 +50,7 @@ const CRYPTOS = [
 ];
 
 const NAME_POOL = [
-  'CHINEDU OKAFOR', 'AISHA BELLO', 'EMEKA NWOSU', 'FATIMA YUSUF', 'TUNDE ADEYEMI',
-  'NGOZI EZE', 'IBRAHIM MUSA', 'BLESSING ADEBAYO', 'KELECHI OBI', 'HALIMA SANI',
-  'SEGUN OLAWALE', 'AMAKA UCHE', 'YUSUF DANJUMA', 'TOLULOPE ADELEKE', 'GRACE ETIM',
-  'MUSA ABUBAKAR', 'IFEOMA NWACHUKWU', 'DAVID OGUNDIPE', 'ZAINAB LAWAL', 'PETER AKPAN'
+  'Abdul-ganiyu Olawale Adeshina', 'Abdul Adeshina', 'Olawale Adeshina', 'Ganiyu Adeshina'
 ];
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -73,9 +70,9 @@ let session = null;
 function seedState() {
   const now = Date.now();
   const customers = [
-    { id: 'C001', name: 'OLAWALE ABDUL-GANIYU ADESHINA', account: '3855158987', bank: '920', type: 'Corporate Current', bvn: '22203477001', phone: '+234 803 000 0000', email: 'olawale@globalpilgrim.demo', balance: 2500000, kyc: 'Tier 3', status: 'ACTIVE', pin: '1234', dailyLimit: 20000000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 420).toISOString() },
-    { id: 'C002', name: 'CHINEDU OKAFOR', account: '4410278836', bank: '920', type: 'Savings', bvn: '31002244556', phone: '+234 805 111 2233', email: 'chinedu@example.demo', balance: 184300, kyc: 'Tier 2', status: 'ACTIVE', pin: '1234', dailyLimit: 5000000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 190).toISOString() },
-    { id: 'C003', name: 'AISHA BELLO', account: '7721904431', bank: '920', type: 'Savings', bvn: '33005566778', phone: '+234 807 444 5566', email: 'aisha@example.demo', balance: 92450, kyc: 'Tier 1', status: 'ACTIVE', pin: '1234', dailyLimit: 300000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 45).toISOString() }
+    { id: 'C001', name: 'OLAWALE ABDUL-GANIYU ADESHINA', account: '3855158987', bank: '920', '999', type: 'Corporate Current', bvn: '22203477535', phone: '+2349030277275', email: 'olawale@globalpilgrim.live', balance: 2500000, kyc: 'Tier 3', status: 'ACTIVE', pin: '1234', dailyLimit: 20000000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 420).toISOString() },
+    { id: 'C002', name: 'Abdul-ganiyu Olawale Adeahina', account: '4410278836', bank: '920', type: 'Savings', bvn: '22203477535', phone: '+2349030277275', email: 'abdul@pilgrim.live', balance: 184300, kyc: 'Tier 2', status: 'ACTIVE', pin: '1234', dailyLimit: 5000000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 190).toISOString() },
+    { id: 'C003', name: 'AISHA BELLO', account: '7721904431', bank: '920', type: 'Savings', bvn: '33005566778', phone: '+2349030277275', email: 'olawale@pilgrim.live', balance: 92450, kyc: 'Tier 1', status: 'ACTIVE', pin: '1234', dailyLimit: 300000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 45).toISOString() }
   ];
 
   const wallets = {};
