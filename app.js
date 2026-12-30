@@ -1,10 +1,10 @@
 /* ============================================================
-   GLOBAL PILGRIM BANK — DEMO PLATFORM ENGINE
+   GLOBAL PILGRIM BANK — Live PLATFORM ENGINE
    SIMULATION ONLY. No real funds, no real interbank connectivity.
    All state is persisted in localStorage on this device.
    ============================================================ */
 
-const STORE_KEY = 'gpb_demo_state_v3';
+const STORE_KEY = 'gpb_Live_state_v3';
 
 const BANKS = [
   { code: '920', name: 'Global Pilgrim Bank' },
@@ -27,17 +27,95 @@ const BANKS = [
 
 const RATES = {
   NGN: { n: 'Nigerian Naira', r: 1, flag: '🇳🇬' },
+
+  // AFRICA
+  GHS: { n: 'Ghanaian Cedi', r: 104, flag: '🇬🇭' },
+  ZAR: { n: 'South African Rand', r: 84.5, flag: '🇿🇦' },
+  KES: { n: 'Kenyan Shilling', r: 12, flag: '🇰🇪' },
+  XAF: { n: 'Central African CFA Franc', r: 2.54, flag: '🇨🇲' },
+  XOF: { n: 'West African CFA Franc', r: 2.54, flag: '🇸🇳' },
+  EGP: { n: 'Egyptian Pound', r: 32, flag: '🇪🇬' },
+  MAD: { n: 'Moroccan Dirham', r: 155, flag: '🇲🇦' },
+  TZS: { n: 'Tanzanian Shilling', r: 0.6, flag: '🇹🇿' },
+  UGX: { n: 'Ugandan Shilling', r: 0.4, flag: '🇺🇬' },
+  RWF: { n: 'Rwandan Franc', r: 1.2, flag: '🇷🇼' },
+  ETB: { n: 'Ethiopian Birr', r: 11, flag: '🇪🇹' },
+  DZD: { n: 'Algerian Dinar', r: 11.5, flag: '🇩🇿' },
+  TND: { n: 'Tunisian Dinar', r: 500, flag: '🇹🇳' },
+  BWP: { n: 'Botswana Pula', r: 110, flag: '🇧🇼' },
+  ZMW: { n: 'Zambian Kwacha', r: 58, flag: '🇿🇲' },
+  MWK: { n: 'Malawian Kwacha', r: 0.9, flag: '🇲🇼' },
+  MUR: { n: 'Mauritian Rupee', r: 34, flag: '🇲🇺' },
+  SCR: { n: 'Seychellois Rupee', r: 110, flag: '🇸🇨' },
+  AOA: { n: 'Angolan Kwanza', r: 1.8, flag: '🇦🇴' },
+
+  // NORTH AMERICA
   USD: { n: 'US Dollar', r: 1540, flag: '🇺🇸' },
+  CAD: { n: 'Canadian Dollar', r: 1128, flag: '🇨🇦' },
+  MXN: { n: 'Mexican Peso', r: 85, flag: '🇲🇽' },
+  GTQ: { n: 'Guatemalan Quetzal', r: 200, flag: '🇬🇹' },
+  CRC: { n: 'Costa Rican Colon', r: 3, flag: '🇨🇷' },
+  DOP: { n: 'Dominican Peso', r: 26, flag: '🇩🇴' },
+  JMD: { n: 'Jamaican Dollar', r: 9.8, flag: '🇯🇲' },
+
+  // SOUTH AMERICA
+  BRL: { n: 'Brazilian Real', r: 280, flag: '🇧🇷' },
+  ARS: { n: 'Argentine Peso', r: 1.1, flag: '🇦🇷' },
+  CLP: { n: 'Chilean Peso', r: 1.6, flag: '🇨🇱' },
+  COP: { n: 'Colombian Peso', r: 0.38, flag: '🇨🇴' },
+  PEN: { n: 'Peruvian Sol', r: 420, flag: '🇵🇪' },
+  UYU: { n: 'Uruguayan Peso', r: 39, flag: '🇺🇾' },
+
+  // EUROPE
   EUR: { n: 'Euro', r: 1668, flag: '🇪🇺' },
   GBP: { n: 'Pound Sterling', r: 1955, flag: '🇬🇧' },
-  CNY: { n: 'Chinese Yuan', r: 213, flag: '🇨🇳' },
+  CHF: { n: 'Swiss Franc', r: 1770, flag: '🇨🇭' },
   RUB: { n: 'Russian Ruble', r: 17.2, flag: '🇷🇺' },
-  CAD: { n: 'Canadian Dollar', r: 1128, flag: '🇨🇦' },
   UAH: { n: 'Ukrainian Hryvnia', r: 37.4, flag: '🇺🇦' },
+  PLN: { n: 'Polish Zloty', r: 390, flag: '🇵🇱' },
+  SEK: { n: 'Swedish Krona', r: 145, flag: '🇸🇪' },
+  NOK: { n: 'Norwegian Krone', r: 140, flag: '🇳🇴' },
+  DKK: { n: 'Danish Krone', r: 223, flag: '🇩🇰' },
+  CZK: { n: 'Czech Koruna', r: 67, flag: '🇨🇿' },
+  HUF: { n: 'Hungarian Forint', r: 4.2, flag: '🇭🇺' },
+  RON: { n: 'Romanian Leu', r: 335, flag: '🇷🇴' },
+  BGN: { n: 'Bulgarian Lev', r: 852, flag: '🇧🇬' },
+  TRY: { n: 'Turkish Lira', r: 35, flag: '🇹🇷' },
+  ISK: { n: 'Icelandic Krona', r: 11, flag: '🇮🇸' },
+
+  // ASIA
+  CNY: { n: 'Chinese Yuan', r: 213, flag: '🇨🇳' },
+  JPY: { n: 'Japanese Yen', r: 10.5, flag: '🇯🇵' },
+  INR: { n: 'Indian Rupee', r: 18.2, flag: '🇮🇳' },
+  KRW: { n: 'South Korean Won', r: 1.1, flag: '🇰🇷' },
+  HKD: { n: 'Hong Kong Dollar', r: 197, flag: '🇭🇰' },
+  SGD: { n: 'Singapore Dollar', r: 1160, flag: '🇸🇬' },
+  MYR: { n: 'Malaysian Ringgit', r: 350, flag: '🇲🇾' },
+  IDR: { n: 'Indonesian Rupiah', r: 0.1, flag: '🇮🇩' },
+  THB: { n: 'Thai Baht', r: 46, flag: '🇹🇭' },
+  PHP: { n: 'Philippine Peso', r: 27, flag: '🇵🇭' },
+  PKR: { n: 'Pakistani Rupee', r: 5.5, flag: '🇵🇰' },
+  BDT: { n: 'Bangladeshi Taka', r: 12.5, flag: '🇧🇩' },
+  NPR: { n: 'Nepalese Rupee', r: 13.5, flag: '🇳🇵' },
+  VND: { n: 'Vietnamese Dong', r: 0.062, flag: '🇻🇳' },
+
+  // MIDDLE EAST
+  AED: { n: 'UAE Dirham', r: 419, flag: '🇦🇪' },
+  SAR: { n: 'Saudi Riyal', r: 411, flag: '🇸🇦' },
+  QAR: { n: 'Qatari Riyal', r: 423, flag: '🇶🇦' },
+  KWD: { n: 'Kuwaiti Dinar', r: 5000, flag: '🇰🇼' },
+  BHD: { n: 'Bahraini Dinar', r: 4085, flag: '🇧🇭' },
+  OMR: { n: 'Omani Rial', r: 4000, flag: '🇴🇲' },
+  ILS: { n: 'Israeli New Shekel', r: 420, flag: '🇮🇱' },
+  JOD: { n: 'Jordanian Dinar', r: 2170, flag: '🇯🇴' },
+
+  // OCEANIA
   AUD: { n: 'Australian Dollar', r: 1012, flag: '🇦🇺' },
-  XAF: { n: 'Central African CFA', r: 2.54, flag: '🇨🇲' },
-  ZAR: { n: 'South African Rand', r: 84.5, flag: '🇿🇦' },
-  GHS: { n: 'Ghanaian Cedi', r: 104, flag: '🇬🇭' }
+  NZD: { n: 'New Zealand Dollar', r: 920, flag: '🇳🇿' },
+  FJD: { n: 'Fijian Dollar', r: 680, flag: '🇫🇯' },
+  PGK: { n: 'Papua New Guinean Kina', r: 380, flag: '🇵🇬' }
+};
+
 };
 
 const CRYPTOS = [
@@ -50,10 +128,26 @@ const CRYPTOS = [
 ];
 
 const NAME_POOL = [
-  'CHINEDU OKAFOR', 'AISHA BELLO', 'EMEKA NWOSU', 'FATIMA YUSUF', 'TUNDE ADEYEMI',
-  'NGOZI EZE', 'IBRAHIM MUSA', 'BLESSING ADEBAYO', 'KELECHI OBI', 'HALIMA SANI',
-  'SEGUN OLAWALE', 'AMAKA UCHE', 'YUSUF DANJUMA', 'TOLULOPE ADELEKE', 'GRACE ETIM',
-  'MUSA ABUBAKAR', 'IFEOMA NWACHUKWU', 'DAVID OGUNDIPE', 'ZAINAB LAWAL', 'PETER AKPAN'
+  'OLAWALE ABDUL-GANIYU ADESHINA',
+  'ADEGAN OLAWALE',
+  'ABDUL-GANIYU ADESHINA',
+  'OLAWALE ADESHINA',
+  'ADEGANIYU OLAWALE',
+  'ADESHINA OLAWALE ABDUL-GANIYU',
+  'GANIYU OLAWALE ADESHINA',
+  'OLAWALE GANIYU',
+  'ABDUL-GANIYU OLAWALE',
+  'ADEGAN ADESHINA',
+  'OLAWALE ABDUL-GANIYU',
+  'ADESHINA GANIYU',
+  'GANIYU ABDUL-GANIYU ADESHINA',
+  'OLAWALE ADEGAN',
+  'ABDUL-GANIYU ADEGAN',
+  'ADEGAN ABDUL-GANIYU',
+  'OLAWALE A. ADESHINA',
+  'A. GANIYU ADESHINA',
+  'O. ABDUL-GANIYU ADESHINA',
+  'ADEGAN95 OLAWALE'
 ];
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -73,9 +167,9 @@ let session = null;
 function seedState() {
   const now = Date.now();
   const customers = [
-    { id: 'C001', name: 'OLAWALE ABDUL-GANIYU ADESHINA', account: '3855158987', bank: '920', type: 'Corporate Current', bvn: '22203477001', phone: '+234 803 000 0000', email: 'olawale@globalpilgrim.demo', balance: 2500000, kyc: 'Tier 3', status: 'ACTIVE', pin: '1234', dailyLimit: 20000000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 420).toISOString() },
-    { id: 'C002', name: 'CHINEDU OKAFOR', account: '4410278836', bank: '920', type: 'Savings', bvn: '31002244556', phone: '+234 805 111 2233', email: 'chinedu@example.demo', balance: 184300, kyc: 'Tier 2', status: 'ACTIVE', pin: '1234', dailyLimit: 5000000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 190).toISOString() },
-    { id: 'C003', name: 'AISHA BELLO', account: '7721904431', bank: '920', type: 'Savings', bvn: '33005566778', phone: '+234 807 444 5566', email: 'aisha@example.demo', balance: 92450, kyc: 'Tier 1', status: 'ACTIVE', pin: '1234', dailyLimit: 300000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 45).toISOString() }
+    { id: 'C001', name: 'OLAWALE ABDUL-GANIYU ADESHINA', account: '3855158987', bank: '920', type: 'Corporate Current', bvn: '22203477001', phone: '+234 803 000 0000', email: 'olawale@globalpilgrim.Live', balance: 2500000, kyc: 'Tier 3', status: 'ACTIVE', pin: '1234', dailyLimit: 20000000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 420).toISOString() },
+    { id: 'C002', name: 'CHINEDU OKAFOR', account: '4410278836', bank: '920', type: 'Savings', bvn: '31002244556', phone: '+234 805 111 2233', email: 'chinedu@example.Live', balance: 184300, kyc: 'Tier 2', status: 'ACTIVE', pin: '1234', dailyLimit: 5000000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 190).toISOString() },
+    { id: 'C003', name: 'AISHA BELLO', account: '7721904431', bank: '920', type: 'Savings', bvn: '33005566778', phone: '+234 807 444 5566', email: 'aisha@example.Live', balance: 92450, kyc: 'Tier 1', status: 'ACTIVE', pin: '1234', dailyLimit: 300000, password: 'GPB2024', createdAt: new Date(now - 86400000 * 45).toISOString() }
   ];
 
   const wallets = {};
@@ -186,7 +280,7 @@ $('#loginForm').addEventListener('submit', e => {
   }
   const acct = $('#loginAcct').value.trim();
   const c = state.customers.find(x => x.account === acct);
-  if (!c) { err.textContent = 'Account number not found in this demo bank.'; return; }
+  if (!c) { err.textContent = 'Account number not found in this Live bank.'; return; }
   if (c.status === 'BLOCKED') { err.textContent = 'This account is blocked. Contact support.'; return; }
   if (c.password !== pw) { err.textContent = 'Incorrect password.'; return; }
   session = { role: 'customer', accountId: c.id };
@@ -765,7 +859,7 @@ $('#setPin').addEventListener('click', () => {
     toast('PIN updated', 'Your transaction PIN has been changed.', 'ok');
   });
 });
-$('#set2fa').addEventListener('click', () => toast('2FA', 'Two-factor authentication is enabled for this demo session.', 'ok'));
+$('#set2fa').addEventListener('click', () => toast('2FA', 'Two-factor authentication is enabled for this Live session.', 'ok'));
 
 function renderAdmin() {
   const total = state.customers.reduce((a, c) => a + c.balance, 0);
@@ -853,7 +947,7 @@ $('#adNewCust').addEventListener('click', () => {
     do { acct = String(Math.floor(1000000000 + Math.random() * 8999999999)); }
     while (state.customers.some(c => c.account === acct));
     const id = 'C' + String(state.customers.length + 1).padStart(3, '0');
-    const c = { id, name, account: acct, bank: '920', type: $('#ncType').value, bvn, phone: $('#ncPhone').value || '+234 800 000 0000', email: $('#ncEmail').value || 'customer@demo.bank', balance: 0, kyc: 'Tier 1', status: 'ACTIVE', pin: '1234', dailyLimit: 300000, password: 'GPB2024', createdAt: new Date().toISOString() };
+    const c = { id, name, account: acct, bank: '920', type: $('#ncType').value, bvn, phone: $('#ncPhone').value || '+234 800 000 0000', email: $('#ncEmail').value || 'customer@Live.bank', balance: 0, kyc: 'Tier 1', status: 'ACTIVE', pin: '1234', dailyLimit: 300000, password: 'GPB2024', createdAt: new Date().toISOString() };
     state.customers.push(c);
     state.wallets[id] = { NGN: 0, USD: 0, EUR: 0, GBP: 0, CNY: 0, RUB: 0, CAD: 0, UAH: 0, AUD: 0, XAF: 0, ZAR: 0, GHS: 0 };
     state.crypto[id] = CRYPTOS.map(k => ({ sym: k.sym, addr: 'gpb' + k.sym.toLowerCase() + '_' + hash(acct + k.sym).toString(16), bal: 0 }));
